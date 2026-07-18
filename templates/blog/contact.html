@@ -1,0 +1,79 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us — Electro Zone</title>
+  <link rel="icon" type="image/svg+xml" href="{% static 'images/logo.svg' %}">
+  <link rel="apple-touch-icon" href="{% static 'images/logo.svg' %}">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="{% static 'css/style2.css' %}">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+</head>
+<body>
+
+{% include 'partials/navbar.html' %}
+
+  <section class="ez-page-hero">
+    <div class="container">
+      <h1 class="ez-page-hero-title">Get in Touch</h1>
+      <p class="ez-page-hero-sub">We'd love to hear from you. Send us a message and we'll respond as soon as possible.</p>
+    </div>
+  </section>
+
+  <section class="ez-section ez-section-light">
+    <div class="container">
+      <div class="row g-5">
+        <div class="col-lg-5">
+          <div class="ez-contact-info">
+            <h3 class="mb-4">Contact Information</h3>
+            <div class="ez-contact-item">
+              <div class="ez-contact-item-icon"><i class="bi bi-envelope"></i></div>
+              <div>
+                <strong>Email</strong>
+                <p class="mb-0"><a href="mailto:support@electrozone.com" class="ez-contact-link">support@electrozone.com</a></p>
+              </div>
+            </div>
+            <div class="ez-contact-item">
+              <div class="ez-contact-item-icon"><i class="bi bi-telephone"></i></div>
+              <div>
+                <strong>Phone</strong>
+                <p class="mb-0"><a href="tel:+1234567890" class="ez-contact-link">+1 (234) 567-890</a></p>
+              </div>
+            </div>
+            <div class="ez-contact-item">
+              <div class="ez-contact-item-icon"><i class="bi bi-geo-alt"></i></div>
+              <div>
+                <strong>Location</strong>
+                <p class="mb-0">123 Tech Street, Silicon Valley, CA</p>
+              </div>
+            </div>
+            <div class="ez-contact-item">
+              <div class="ez-contact-item-icon"><i class="bi bi-clock"></i></div>
+              <div>
+                <strong>Working Hours</strong>
+                <p class="mb-0">Mon — Sat: 9:00 AM – 6:00 PM</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-7">
+          <div class="ez-contact-form-wrap">
+            <h3 class="mb-4">Send a Message</h3>
+            <form method="POST">
+              {% csrf_token %}
+              {{ form.as_p }}
+              <button type="submit" class="ez-btn ez-btn-primary">Send Message</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+{% include 'partials/footer.html' %}
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

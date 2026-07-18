@@ -1,0 +1,46 @@
+{% load static %}
+<footer class="ez-footer">
+  <div class="container">
+    <div class="ez-footer-grid">
+      <div class="ez-footer-brand">
+        <div class="ez-footer-logo">
+          <img src="{% static 'images/logo.svg' %}" alt="Electro Zone Logo" class="logo" />
+          <span class="ez-footer-brand-name">Electro Zone</span>
+        </div>
+        <p class="ez-footer-tagline">Electronics You Can Trust, Prices You'll Love.</p>
+      </div>
+      <div class="ez-footer-links">
+        <h4 class="ez-footer-heading">Quick Links</h4>
+        <ul class="ez-footer-menu">
+          <li><a href="{% url 'home' %}">Home</a></li>
+          <li><a href="{% url 'about' %}">About</a></li>
+          <li><a href="{% url 'services' %}">Services</a></li>
+          <li><a href="{% url 'contact' %}">Contact</a></li>
+          <li><a href="{% url 'signup' %}">Sign up</a></li>
+        </ul>
+      </div>
+      <div class="ez-footer-contact">
+        <h4 class="ez-footer-heading">Get in Touch</h4>
+        <ul class="ez-footer-menu">
+          <li><a href="mailto:support@electrozone.com" aria-label="Email us"><i class="bi bi-envelope ez-footer-contact-icon"></i>support@electrozone.com</a></li>
+          <li><a href="tel:+1234567890" aria-label="Call us"><i class="bi bi-telephone ez-footer-contact-icon"></i>+1 (234) 567-890</a></li>
+        </ul>
+        <a href="{% url 'contact' %}" class="ez-footer-cta">Send a Message</a>
+      </div>
+      <div class="ez-footer-social">
+        <h4 class="ez-footer-heading">Follow Us</h4>
+        <div class="ez-footer-social-icons">
+          <a href="#" aria-label="Facebook" class="ez-social-facebook"><i class="bi bi-facebook"></i></a>
+          <a href="#" aria-label="Twitter" class="ez-social-twitter"><i class="bi bi-twitter"></i></a>
+          <a href="#" aria-label="Instagram" class="ez-social-instagram"><i class="bi bi-instagram"></i></a>
+          <a href="#" aria-label="LinkedIn" class="ez-social-linkedin"><i class="bi bi-linkedin"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="ez-footer-bottom">
+    <div class="container">
+      <p>&copy; {% now "Y" %} Electro Zone. All rights reserved.</p>
+    </div>
+  </div>
+</footer>

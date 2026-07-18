@@ -1,0 +1,115 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Electro Zone — Electronics You Can Trust, Prices You'll Love</title>
+  <link rel="icon" type="image/svg+xml" href="{% static 'images/logo.svg' %}">
+  <link rel="apple-touch-icon" href="{% static 'images/logo.svg' %}">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="{% static 'css/style2.css' %}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+</head>
+<body>
+
+{% include 'partials/navbar.html' %}
+
+  <section id="hero" class="ez-hero">
+    <div class="ez-hero-overlay"></div>
+    <div class="ez-hero-content">
+      <h1 class="ez-hero-heading">Electronics You Can Trust, <span class="ez-hero-accent">Prices You'll Love</span></h1>
+      <p class="ez-hero-sub">From everyday essentials to the latest tech — find every electronic at every price point, delivered fast.</p>
+      <div class="ez-hero-actions">
+        <a href="{% url 'services' %}" class="ez-btn ez-btn-primary">Browse Products</a>
+        <a href="{% url 'signup' %}" class="ez-btn ez-btn-outline">Sign Up Free</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="products" class="ez-section ez-section-light">
+    <div class="container">
+      <div class="ez-section-header ez-reveal">
+        <h2 class="ez-section-title">Featured Products</h2>
+        <p class="ez-section-desc">Explore our range of electronics across every category.</p>
+      </div>
+
+      {% if posts %}
+      <div class="ez-product-grid">
+        {% for post in posts|slice:":6" %}
+        <article class="ez-product-card ez-reveal">
+          {% if post.imgs %}
+          <div class="ez-product-card-img">
+            <img src="{{ post.imgs }}" alt="{{ post.name }}" loading="lazy" />
+          </div>
+          {% endif %}
+          <div class="ez-product-card-body">
+            <h3 class="ez-product-card-title">{{ post.name }}</h3>
+            <p class="ez-product-card-desc">{{ post.descrip|truncatewords:15 }}</p>
+            <div class="ez-product-card-footer">
+              <span class="ez-product-card-price">{{ post.price }}$</span>
+              <a href="{% url 'post_detail' post.slug %}" class="ez-btn ez-btn-small ez-btn-primary">View Details</a>
+            </div>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+      {% else %}
+      <div class="ez-empty-state">
+        <div class="ez-empty-icon"><i class="bi bi-box"></i></div>
+        <h3>Coming Soon</h3>
+        <p>New products are on their way. <a href="{% url 'signup' %}">Sign up</a> to be the first to know.</p>
+      </div>
+      {% endif %}
+    </div>
+  </section>
+
+  <section id="trust" class="ez-section">
+    <div class="container">
+      <div class="ez-section-header ez-reveal">
+        <h2 class="ez-section-title">Why Electro Zone?</h2>
+        <p class="ez-section-desc">More than just electronics — a better way to shop.</p>
+      </div>
+      <div class="ez-trust-grid">
+        <div class="ez-trust-item ez-reveal ez-reveal-delay-1">
+          <div class="ez-trust-icon"><i class="bi bi-box-seam"></i></div>
+          <h3 class="ez-trust-title">Wide Selection</h3>
+          <p class="ez-trust-text">Electronics across every category and price point. If you need it, we probably have it.</p>
+        </div>
+        <div class="ez-trust-item ez-reveal ez-reveal-delay-2">
+          <div class="ez-trust-icon"><i class="bi bi-truck"></i></div>
+          <h3 class="ez-trust-title">Fast Delivery</h3>
+          <p class="ez-trust-text">Quick, reliable home delivery so you get what you ordered without the wait.</p>
+        </div>
+        <div class="ez-trust-item ez-reveal ez-reveal-delay-3">
+          <div class="ez-trust-icon"><i class="bi bi-shield-check"></i></div>
+          <h3 class="ez-trust-title">Trusted Quality</h3>
+          <p class="ez-trust-text">We stand behind every product. If it's not right, we'll make it right.</p>
+        </div>
+        <div class="ez-trust-item ez-reveal ez-reveal-delay-4">
+          <div class="ez-trust-icon"><i class="bi bi-headset"></i></div>
+          <h3 class="ez-trust-title">Helpful Support</h3>
+          <p class="ez-trust-text">Real people, real answers. No bots, no runaround — just help when you need it.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="cta" class="ez-section ez-section-cta">
+    <div class="container">
+      <div class="ez-cta-content ez-reveal">
+        <h2 class="ez-cta-heading">Ready to find your next device?</h2>
+        <p class="ez-cta-text">Create an account to save favorites, track orders, and get the best deals first.</p>
+        <a href="{% url 'signup' %}" class="ez-btn ez-btn-primary ez-btn-lg">Create Your Account</a>
+      </div>
+    </div>
+  </section>
+
+{% include 'partials/footer.html' %}
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="{% static 'js/action.js' %}"></script>
+</body>
+</html>
